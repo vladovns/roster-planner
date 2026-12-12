@@ -187,17 +187,17 @@ Mit **Auto-Planung** erstellen Sie den Dienstplan für den angezeigten Monat.
 
 Die Auto-Planung berücksichtigt folgende Regeln und Präferenzen:
 
-1. **Ruhezeit zwischen Schichten:** Zwischen aufeinanderfolgenden Schichten werden mindestens 11 Stunden Ruhezeit geprüft.
-2. **Aufeinanderfolgende Arbeitstage:** Normalerweise werden höchstens fünf aufeinanderfolgende Arbeitstage geplant. Kann der notwendige Personalbedarf sonst nicht gedeckt werden, kann ein vorgeschriebener Ruhetag als Ausweichlösung aufgehoben werden.
-3. **Min. 2 Tage Frei:** Ist die Option aktiviert, zielt die Planung auf zwei aufeinanderfolgende freie Tage zwischen Arbeitsperioden. Bei knappem Personalbedarf kann der letzte Ruhetag zur Besetzung einer benötigten Position verwendet werden.
+1. **Ruhezeit zwischen Schichten:** Mindestens 11 Stunden Ruhezeit zwischen aufeinanderfolgenden Schichten, auch bei bereits zugewiesenen Schichten in Nachbarmonaten.
+2. **Aufeinanderfolgende Arbeitstage:** Fünf Arbeitstage in Folge werden bevorzugt. Ein sechster ist nur für eine sonst unbesetzte benötigte Schicht möglich; sieben werden nie automatisch geplant.
+3. **Min. 2 Tage Frei:** Min. 2 Tage Frei: Nach einer Arbeitsperiode bleiben im ausgewählten Monat zwei Tage frei.
 4. **Rollenregeln:** Strikte Ausschlüsse, Einschränkungen von Nur-Rollen und feste freie Tage werden berücksichtigt. Präferenzen vom Typ Hauptsächlich sind Präferenzen und keine exklusiven Einschränkungen.
 5. **Beschäftigungsgradgerechter Belastungsausgleich:** Für jedes Datum wird der dann gültige Beschäftigungsgrad verwendet, um Stunden und Arbeitstage vergleichbar zu gewichten. Dies ist ein Richtwert und begrenzt die Zuweisungen nicht.
-6. **Max. freie Tage:** Das aus dieser Einstellung abgeleitete Vollzeit-Arbeitsziel wird anhand des monatlichen Beschäftigungsgrads angepasst. Droht eine Überschreitung, kann das Mitglied einer noch unbesetzten benötigten Schicht zugewiesen werden. Eine zusätzliche Person wird nicht zu einer Schicht hinzugefügt, deren Personalziel bereits erreicht ist.
+6. **Max. freie Tage:** Das Vollzeit-Ziel wird dem monatlichen Beschäftigungsgrad angepasst und beeinflusst die Reihenfolge geeigneter Personen. Ruhezeiten und Personalziele bleiben bestehen.
 7. **Schichtabdeckung:** Die Planung versucht, die Personalziele der Schichten zu erfüllen. Sind zu wenige geeignete Mitarbeitende verfügbar, können Positionen unbesetzt bleiben und erscheinen in den Abdeckungswarnungen.
-8. **Besetzungspriorität:** Reicht die Zahl geeigneter Mitarbeitender nicht für alle aktiven Schichten, werden früher beginnende Schichten in der Regel zurückgestellt, damit spätere Schichten besetzt werden können. S3 wird freitags und samstags bei vorhandenem Personalziel an den Anfang der Zuweisungsreihenfolge gesetzt.
+8. **Besetzungspriorität:** Für S3 ist freitags und samstags mindestens eine Besetzung erforderlich. Die Planung kann Tageszuweisungen tauschen, um mehr Schichten zu besetzen. B hat geringere Priorität und löst keinen sechsten Arbeitstag aus.
 9. **Schichtfolge innerhalb einer Arbeitsperiode:** Die gewählte Schichtzuweisungsoption beeinflusst das bevorzugte Schichtmuster innerhalb einer Arbeitsperiode.
 
-Bei der Prüfung auf aufeinanderfolgende Arbeitstage berücksichtigt der Planer auch das Ende des vorherigen Monats.
+Bereits zugewiesene Schichten in Nachbarmonaten werden bei der Prüfung berücksichtigt und nicht geändert.
 
 ### Nach der Auto-Planung
 

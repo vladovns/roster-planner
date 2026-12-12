@@ -187,17 +187,17 @@ Use **Auto-Schedule** to generate the roster for the displayed month.
 
 The scheduler uses the following rules and preferences:
 
-1. **Rest between shifts:** it checks for at least 11 hours between consecutive shifts.
-2. **Consecutive working days:** it normally schedules no more than five consecutive working days. When required coverage cannot otherwise be met, a mandatory rest day can be relaxed as a fallback.
-3. **Min 2 Days Off:** when enabled, the scheduler aims for two consecutive rest days between work stretches. Under staffing pressure, the final rest day may be used to fill a required position.
+1. **Rest between shifts:** At least 11 hours between adjacent shifts, including shifts already assigned in neighboring months.
+2. **Consecutive working days:** Five consecutive days are preferred. A sixth is a fallback for an uncovered required shift; seven are never auto-scheduled.
+3. **Min 2 Days Off:** Min 2 Days Off: keep two days free after a stretch within the selected month.
 4. **Role rules:** hard exclusions, Only-role restrictions, and fixed days off are respected. Mainly-role preferences are preferences, not exclusive restrictions.
 5. **Contract-aware workload balance:** the scheduler uses the contract percentage effective on each date to compare contract-adjusted hours and workdays. This is a soft target and does not cap assignments.
-6. **Max Days Off:** the full-time work target implied by this setting is scaled for the member's monthly contract percentage. The scheduler may assign a member to an otherwise unfilled required shift when the limit is at risk; it does not add an extra person to a shift whose target is already met.
+6. **Max Days Off:** The full-time target is scaled by the monthly employment percentage and helps rank eligible members. It does not override rest or staffing targets.
 7. **Shift coverage:** the scheduler attempts to meet each shift's staffing target. If there are too few eligible people, some positions can remain unfilled and will appear in Coverage Alerts.
-8. **Capacity priorities:** when there are not enough eligible people for all active shifts, earlier-starting shifts are generally deprioritized so later shifts can be staffed. S3 is moved to the front of the fill order on Fridays and Saturdays when it has a staffing target.
+8. **Capacity priorities:** S3 needs at least one person on Fridays and Saturdays. The scheduler can swap assignments to improve daily coverage. B has lower priority and does not trigger a sixth day.
 9. **Work-stretch allocation:** the member's Shift Allocation option influences the preferred shift pattern within a stretch.
 
-The scheduler also considers the end of the previous month when checking a member's consecutive-workday stretch.
+Existing assignments in neighboring months are checked where relevant and are not changed.
 
 ### After scheduling
 

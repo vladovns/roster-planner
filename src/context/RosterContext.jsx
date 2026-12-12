@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useMemo, useCall
 import { translations, langMap } from '../utils/translations';
 import {
   getDaysInMonth, getDayOfWeekShort, getDateKey, getRandomHex, generateId,
-  formatDateDDMMYYYY, calculateShiftDuration, check11HourRest,
+  formatDateDDMMYYYY, calculateShiftDuration, getStaffingTarget,
   normalizeEmploymentHistory, getEmploymentPercentageForDate,
   MEMBER_COLORS, DAY_NUMBERS,
 } from '../utils/helpers';
@@ -530,7 +530,7 @@ export function RosterProvider({ children }) {
 
       const dayAlerts = [];
       shifts.forEach(s => {
-        const target = s.requirements?.[dayOfWeekNum] !== undefined ? s.requirements[dayOfWeekNum] : 1;
+        const target = getStaffingTarget(s, dayOfWeekNum);
         if (target > 0) {
           const assigned = assignments[dateKey]?.[s.id]?.length || 0;
           if (assigned < target) dayAlerts.push({ name: s.name, assigned, target });

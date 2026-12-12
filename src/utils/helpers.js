@@ -168,3 +168,14 @@ export const MEMBER_COLORS = [
 ];
 
 export const DAY_NUMBERS = [1, 2, 3, 4, 5, 6, 0];
+
+export function isWeekendS3(shift, dayOfWeek) {
+  return ['5', '6'].includes(String(dayOfWeek))
+    && String(shift?.name || '').trim().toUpperCase() === 'S3';
+}
+
+export function getStaffingTarget(shift, dayOfWeek) {
+  const configured = Number(shift.requirements?.[dayOfWeek] ?? 1);
+  const target = Number.isFinite(configured) ? Math.max(0, Math.floor(configured)) : 1;
+  return isWeekendS3(shift, dayOfWeek) ? Math.max(1, target) : target;
+}
